@@ -5,6 +5,7 @@ import { Home } from "./routes/Home";
 import { BlogList } from "./routes/BlogList";
 import { BlogView } from "./routes/BlogView";
 import { Login } from "./routes/Login";
+import { GlobalAlert } from "./components/GlobalAlert";
 
 const router = createBrowserRouter([
   {
@@ -31,5 +32,10 @@ const router = createBrowserRouter([
 ]);
 
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <>
+      <GlobalAlert />
+      <RouterProvider router={router} />
+    </>
+  );
 }

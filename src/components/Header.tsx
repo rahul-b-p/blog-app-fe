@@ -1,12 +1,15 @@
-import React from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
 import type { HeaderProps } from "@/interfaces/header";
+import { clearToken } from "@/utils/auth.utils";
 
 export const Header = ({ isLogin }: HeaderProps) => {
   const navigate = useNavigate();
   const navigateToLogin = () => {
     navigate("/login");
+  };
+  const handleLogout = () => {
+    clearToken();
   };
   return (
     <header className="fixed top-0 left-0 z-50 w-full border-b bg-white">
@@ -35,10 +38,10 @@ export const Header = ({ isLogin }: HeaderProps) => {
           >
             Blog
           </NavLink>
-          {isLogin ? (
+          {!isLogin ? (
             <Button onClick={navigateToLogin}>Login</Button>
           ) : (
-            <Button>Logout</Button>
+            <Button onClick={handleLogout}>Logout</Button>
           )}
         </nav>
       </div>
